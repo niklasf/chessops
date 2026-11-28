@@ -271,9 +271,9 @@ export const makePgn = (game: Game<PgnNodeData>): string => {
   const fen = game.headers.get('FEN');
   const initialPly = fen
     ? parseFen(fen).unwrap(
-      setup => (setup.fullmoves - 1) * 2 + (setup.turn === 'white' ? 0 : 1),
-      _ => 0,
-    )
+        setup => (setup.fullmoves - 1) * 2 + (setup.turn === 'white' ? 0 : 1),
+        _ => 0,
+      )
     : 0;
 
   const stack: MakePgnFrame[] = [];
@@ -519,10 +519,16 @@ export class PgnParser {
             else if (token === '!?') this.handleNag(5);
             else if (token === '?!') this.handleNag(6);
             else if (
-              token === '1-0' || token === '1–0' || token === '1—0'
-              || token === '0-1' || token === '0–1' || token === '0—1'
-              || token === '1/2-1/2' || token === '1/2–1/2' || token === '1/2—1/2'
-              || token === '*'
+              token === '1-0' ||
+              token === '1–0' ||
+              token === '1—0' ||
+              token === '0-1' ||
+              token === '0–1' ||
+              token === '0—1' ||
+              token === '1/2-1/2' ||
+              token === '1/2–1/2' ||
+              token === '1/2—1/2' ||
+              token === '*'
             ) {
               if (this.stack.length === 1 && token !== '*') this.handleHeader('Result', token);
             } else if (token === '(') {
@@ -745,12 +751,10 @@ const makeClk = (seconds: number): string => {
   const hours = Math.floor(seconds / 3600);
   const minutes = Math.floor((seconds % 3600) / 60);
   seconds = (seconds % 3600) % 60;
-  return `${hours}:${minutes.toString().padStart(2, '0')}:${
-    seconds.toLocaleString('en', {
-      minimumIntegerDigits: 2,
-      maximumFractionDigits: 3,
-    })
-  }`;
+  return `${hours}:${minutes.toString().padStart(2, '0')}:${seconds.toLocaleString('en', {
+    minimumIntegerDigits: 2,
+    maximumFractionDigits: 3,
+  })}`;
 };
 
 const makeCommentShapeColor = (color: CommentShapeColor): 'G' | 'R' | 'Y' | 'B' => {

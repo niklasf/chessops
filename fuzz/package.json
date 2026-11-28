@@ -3,14 +3,6 @@
   "private": true,
   "license": "GPL-3.0-or-later",
   "type": "commonjs",
-  "dependencies": {
-    "chessops": "file:.."
-  },
-  "devDependencies": {
-    "@gitlab-org/jsfuzz": "=1.2.2",
-    "esbuild": "^0.28",
-    "typescript": "^6"
-  },
   "scripts": {
     "compile": "find src -name '*.ts' -exec esbuild {} --bundle --outdir=dist --platform=node \\;",
     "fuzz-uci": "$npm_execpath run compile && node node_modules/@gitlab-org/jsfuzz dist/uci.fuzz.js corpus/uci",
@@ -18,5 +10,13 @@
     "fuzz-fen": "$npm_execpath run compile && node node_modules/@gitlab-org/jsfuzz dist/fen.fuzz.js corpus/fen",
     "fuzz-pgn": "$npm_execpath run compile && node node_modules/@gitlab-org/jsfuzz dist/pgn.fuzz.js corpus/pgn",
     "fuzz-pgn-comment": "$npm_execpath run compile && node node_modules/@gitlab-org/jsfuzz dist/pgn-comment.fuzz.js corpus/pgn-comment"
+  },
+  "dependencies": {
+    "chessops": "file:.."
+  },
+  "devDependencies": {
+    "@gitlab-org/jsfuzz": "=1.2.2",
+    "esbuild": "^0.28",
+    "typescript": "^6"
   }
 }

@@ -163,6 +163,6 @@ export class Board implements Iterable<[Square, Piece]>, ByRole<SquareSet>, ByCo
 }
 
 export const boardEquals = (left: Board, right: Board): boolean =>
-  left.white.equals(right.white)
-  && left.promoted.equals(right.promoted)
-  && ROLES.every(role => left[role].equals(right[role]));
+  left.white.equals(right.white) &&
+  left.promoted.equals(right.promoted) &&
+  ROLES.every(role => left[role].equals(right[role]));

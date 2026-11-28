@@ -207,8 +207,8 @@ export const parseFen = (fen: string): Result<Setup, FenError> => {
             halfmoves,
             fullmoves: Math.max(1, fullmoves),
           };
-        })
-      )
+        }),
+      ),
     );
   });
 };

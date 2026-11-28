@@ -4,34 +4,26 @@
   "description": "Chess and chess variant rules and operations",
   "keywords": [
     "chess",
-    "lichess",
     "fen",
+    "lichess",
     "pgn",
-    "uci",
-    "typescript"
+    "typescript",
+    "uci"
   ],
-  "repository": "github:niklasf/chessops",
-  "author": "Niklas Fiekas <niklas.fiekas@backscattering.de>",
-  "funding": "https://github.com/sponsors/niklasf",
   "license": "GPL-3.0-or-later",
+  "author": "Niklas Fiekas <niklas.fiekas@backscattering.de>",
+  "repository": "github:niklasf/chessops",
+  "funding": "https://github.com/sponsors/niklasf",
+  "files": [
+    "/src",
+    "/dist",
+    "!/**/*.test.*"
+  ],
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": "./dist/index.js",
     "./*": "./dist/*.js"
-  },
-  "sideEffects": false,
-  "dependencies": {
-    "@badrap/result": "^0.3"
-  },
-  "devDependencies": {
-    "@types/node": "^26",
-    "@typescript-eslint/eslint-plugin": "^8",
-    "@typescript-eslint/parser": "^8",
-    "dprint": "^0.65",
-    "eslint": "^10",
-    "typedoc": "^0.28",
-    "typescript": "^6",
-    "vitest": "^5"
   },
   "scripts": {
     "prepare": "tsc",
@@ -39,13 +31,20 @@
     "version": "grep -q \"^## v$npm_package_version$\" CHANGELOG.md || { echo \"CHANGELOG.md has no section for v$npm_package_version\"; exit 1; } && npm --prefix fuzz install --package-lock-only --ignore-scripts && npm --prefix examples install --package-lock-only --ignore-scripts && git add fuzz/package-lock.json examples/package-lock.json",
     "test": "vitest run",
     "doc": "typedoc src/types.ts src/attacks.ts src/util.ts src/squareSet.ts src/board.ts src/setup.ts src/chess.ts src/compat.ts src/debug.ts src/fen.ts src/san.ts src/transform.ts src/variant.ts src/pgn.ts",
-    "lint": "eslint",
-    "format": "dprint fmt",
-    "check-format": "dprint check"
+    "lint": "oxlint --type-aware",
+    "format": "oxfmt",
+    "check-format": "oxfmt --check"
   },
-  "files": [
-    "/src",
-    "/dist",
-    "!/**/*.test.*"
-  ]
+  "dependencies": {
+    "@badrap/result": "^0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26",
+    "oxfmt": "^0.80",
+    "oxlint": "^1",
+    "oxlint-tsgolint": "^7",
+    "typedoc": "^0.28",
+    "typescript": "^6",
+    "vitest": "^5"
+  }
 }

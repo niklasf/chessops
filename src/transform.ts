@@ -52,10 +52,7 @@ export const shiftUp = (squares: SquareSet): SquareSet =>
     .shl64(8)
     .union(squares.intersect(SquareSet.fromRank(7)).shr64(7 * 8));
 
-export const transformBoard = (
-  board: Board,
-  f: (s: SquareSet) => SquareSet,
-): Board => {
+export const transformBoard = (board: Board, f: (s: SquareSet) => SquareSet): Board => {
   const b = Board.empty();
   b.occupied = f(board.occupied);
   b.promoted = f(board.promoted);
@@ -64,17 +61,12 @@ export const transformBoard = (
   return b;
 };
 
-export const transformSetup = (
-  setup: Setup,
-  f: (s: SquareSet) => SquareSet,
-): Setup => ({
+export const transformSetup = (setup: Setup, f: (s: SquareSet) => SquareSet): Setup => ({
   board: transformBoard(setup.board, f),
   pockets: setup.pockets?.clone(),
   turn: setup.turn,
   castlingRights: f(setup.castlingRights),
-  epSquare: defined(setup.epSquare)
-    ? f(SquareSet.fromSquare(setup.epSquare)).first()
-    : undefined,
+  epSquare: defined(setup.epSquare) ? f(SquareSet.fromSquare(setup.epSquare)).first() : undefined,
   remainingChecks: setup.remainingChecks?.clone(),
   halfmoves: setup.halfmoves,
   fullmoves: setup.fullmoves,

@@ -53,6 +53,6 @@ for (const arg of process.argv.slice(2)) {
         parser.parse('');
         console.log(status);
         resolve();
-      })
+      }),
   );
 }

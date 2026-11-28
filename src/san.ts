@@ -15,8 +15,8 @@ const makeSanWithoutSuffix = (pos: Position, move: Move): string => {
     if (role === 'king' && (pos.board[pos.turn].has(move.to) || Math.abs(move.to - move.from) === 2)) {
       san = move.to > move.from ? 'O-O' : 'O-O-O';
     } else {
-      const capture = pos.board.occupied.has(move.to)
-        || (role === 'pawn' && squareFile(move.from) !== squareFile(move.to));
+      const capture =
+        pos.board.occupied.has(move.to) || (role === 'pawn' && squareFile(move.from) !== squareFile(move.to));
       if (role !== 'pawn') {
         san = roleToChar(role).toUpperCase();
 
@@ -85,13 +85,13 @@ export const parseSan = (pos: Position, san: string): Move | undefined => {
   // Normal move
   const match = san.match(/^([NBRQK])?([a-h])?([1-8])?[-x]?([a-h][1-8])(?:=?([nbrqkNBRQK]))?[+#]?$/) as
     | [
-      string,
-      'N' | 'B' | 'R' | 'Q' | 'K' | undefined,
-      string | undefined,
-      string | undefined,
-      SquareName,
-      'n' | 'b' | 'r' | 'q' | 'k' | 'N' | 'B' | 'R' | 'Q' | 'K' | undefined,
-    ]
+        string,
+        'N' | 'B' | 'R' | 'Q' | 'K' | undefined,
+        string | undefined,
+        string | undefined,
+        SquareName,
+        'n' | 'b' | 'r' | 'q' | 'k' | 'N' | 'B' | 'R' | 'Q' | 'K' | undefined,
+      ]
     | null;
   if (!match) {
     // Castling

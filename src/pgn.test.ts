@@ -40,7 +40,7 @@ function testPgnFile({ fileName = '', numberOfGames = 1, allValid = true } = {},
       const parser = new PgnParser(gameCallback, emptyHeaders);
       stream
         .on('error', reject)
-        .on('data', (chunk) => parser.parse(chunk as string, { stream: true }))
+        .on('data', chunk => parser.parse(chunk as string, { stream: true }))
         .on('close', () => {
           parser.parse('');
           expect(gameCallback).toHaveBeenCalledTimes(numberOfGames);
@@ -85,7 +85,10 @@ test('make pgn', () => {
 
 test('extend mainline', () => {
   const game: Game<PgnNodeData> = defaultGame(emptyHeaders);
-  extend(game.moves.end(), 'e4 d5 a3 h6 Bg5'.split(' ').map(san => ({ san })));
+  extend(
+    game.moves.end(),
+    'e4 d5 a3 h6 Bg5'.split(' ').map(san => ({ san })),
+  );
   expect(makePgn(game)).toEqual('1. e4 d5 2. a3 h6 3. Bg5 *\n');
 });
 

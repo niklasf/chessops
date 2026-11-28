@@ -335,13 +335,14 @@ export abstract class Position {
     if (this.board[color].intersect(this.board.pawn.union(this.board.rooksAndQueens())).nonEmpty()) return false;
     if (this.board[color].intersects(this.board.knight)) {
       return (
-        this.board[color].size() <= 2
-        && this.board[opposite(color)].diff(this.board.king).diff(this.board.queen).isEmpty()
+        this.board[color].size() <= 2 &&
+        this.board[opposite(color)].diff(this.board.king).diff(this.board.queen).isEmpty()
       );
     }
     if (this.board[color].intersects(this.board.bishop)) {
-      const sameColor = !this.board.bishop.intersects(SquareSet.darkSquares())
-        || !this.board.bishop.intersects(SquareSet.lightSquares());
+      const sameColor =
+        !this.board.bishop.intersects(SquareSet.darkSquares()) ||
+        !this.board.bishop.intersects(SquareSet.lightSquares());
       return sameColor && this.board.pawn.isEmpty() && this.board.knight.isEmpty();
     }
     return true;
@@ -594,14 +595,14 @@ export const pseudoDests = (pos: Position, square: Square, ctx: Context): Square
 };
 
 export const equalsIgnoreMoves = (left: Position, right: Position): boolean =>
-  left.rules === right.rules
-  && boardEquals(left.board, right.board)
-  && ((right.pockets && left.pockets?.equals(right.pockets)) || (!left.pockets && !right.pockets))
-  && left.turn === right.turn
-  && left.castles.castlingRights.equals(right.castles.castlingRights)
-  && legalEpSquare(left) === legalEpSquare(right)
-  && ((right.remainingChecks && left.remainingChecks?.equals(right.remainingChecks))
-    || (!left.remainingChecks && !right.remainingChecks));
+  left.rules === right.rules &&
+  boardEquals(left.board, right.board) &&
+  ((right.pockets && left.pockets?.equals(right.pockets)) || (!left.pockets && !right.pockets)) &&
+  left.turn === right.turn &&
+  left.castles.castlingRights.equals(right.castles.castlingRights) &&
+  legalEpSquare(left) === legalEpSquare(right) &&
+  ((right.remainingChecks && left.remainingChecks?.equals(right.remainingChecks)) ||
+    (!left.remainingChecks && !right.remainingChecks));
 
 export const castlingSide = (pos: Position, move: Move): CastlingSide | undefined => {
   if (isDrop(move)) return;
@@ -622,11 +623,12 @@ export const normalizeMove = (pos: Position, move: Move): Move => {
 };
 
 export const isStandardMaterialSide = (board: Board, color: Color): boolean => {
-  const promoted = Math.max(board.pieces(color, 'queen').size() - 1, 0)
-    + Math.max(board.pieces(color, 'rook').size() - 2, 0)
-    + Math.max(board.pieces(color, 'knight').size() - 2, 0)
-    + Math.max(board.pieces(color, 'bishop').intersect(SquareSet.lightSquares()).size() - 1, 0)
-    + Math.max(board.pieces(color, 'bishop').intersect(SquareSet.darkSquares()).size() - 1, 0);
+  const promoted =
+    Math.max(board.pieces(color, 'queen').size() - 1, 0) +
+    Math.max(board.pieces(color, 'rook').size() - 2, 0) +
+    Math.max(board.pieces(color, 'knight').size() - 2, 0) +
+    Math.max(board.pieces(color, 'bishop').intersect(SquareSet.lightSquares()).size() - 1, 0) +
+    Math.max(board.pieces(color, 'bishop').intersect(SquareSet.darkSquares()).size() - 1, 0);
   return board.pieces(color, 'pawn').size() + promoted <= 8;
 };
 
@@ -644,9 +646,9 @@ export const isImpossibleCheck = (pos: Position): boolean => {
     const pushedTo = pos.epSquare ^ 8;
     const pushedFrom = pos.epSquare ^ 24;
     return (
-      checkers.moreThanOne()
-      || (checkers.first()! !== pushedTo
-        && pos
+      checkers.moreThanOne() ||
+      (checkers.first()! !== pushedTo &&
+        pos
           .kingAttackers(ourKing, opposite(pos.turn), pos.board.occupied.without(pushedTo).with(pushedFrom))
           .nonEmpty())
     );
@@ -656,8 +658,10 @@ export const isImpossibleCheck = (pos: Position): boolean => {
     return false;
   } else {
     // Sliding checkers aligned with king.
-    return checkers.size() > 2
-      || (checkers.size() === 2 && ray(checkers.first()!, checkers.last()!).has(ourKing)) // Sliding checkers aligned with king
-      || checkers.intersect(pos.board.steppers()).moreThanOne();
+    return (
+      checkers.size() > 2 ||
+      (checkers.size() === 2 && ray(checkers.first()!, checkers.last()!).has(ourKing)) || // Sliding checkers aligned with king
+      checkers.intersect(pos.board.steppers()).moreThanOne()
+    );
   }
 };
