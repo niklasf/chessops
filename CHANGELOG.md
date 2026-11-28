@@ -1,5 +1,14 @@
 # Changelog for chessops
 
+## v0.15.2
+
+- Retire dual cjs packaging (was already broken).
+- Drop en passant squares occupied by a piece.
+- Reject antichess positions where one side has no pieces but is not to move.
+- `chessops/pgn`:
+  - Gracefully handle unescaped quotes in tags.
+  - Gracefully handle games not separated by an empty line.
+
 ## v0.15.1
 
 - Fixed Racing Kings move generation where discovered check was allowed.
