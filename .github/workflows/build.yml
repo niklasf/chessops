@@ -42,11 +42,12 @@ jobs:
           cache: npm
       - name: Check tag matches package version
         run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
-      - run: npm publish
       - name: Extract release notes from changelog
         run: |
           awk -v ver="$GITHUB_REF_NAME" '$0 == "## " ver { flag = 1; next } /^## / { flag = 0 } flag' CHANGELOG.md > release-notes.md
           grep -q . release-notes.md
+      - run: npm ci
+      - run: npm publish
       - name: Create GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
