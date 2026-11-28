@@ -467,6 +467,8 @@ export class PgnParser {
     let line = this.lineBuf.join('');
     this.lineBuf = [];
 
+    if (this.state === ParserState.Moves && line.startsWith('[')) this.emit(undefined);
+
     continuedLine: for (;;) {
       switch (this.state) {
         case ParserState.Bom:

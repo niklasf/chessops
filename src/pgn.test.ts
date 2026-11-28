@@ -223,6 +223,18 @@ testPgnFile(
   },
 );
 
+test('games without blank line in between', () => {
+  const games = parsePgn('[White "A"]\n\n1. e4 *\n[White "B"]\n\n1. d4 1-0\n[White "C"]\n1. c4\n[White "D"]\n');
+  expect(games.map(game => game.headers.get('White'))).toStrictEqual(['A', 'B', 'C', 'D']);
+  expect(games.map(game => Array.from(game.moves.mainline()).map(move => move.san))).toStrictEqual([
+    ['e4'],
+    ['d4'],
+    ['c4'],
+    [],
+  ]);
+  expect(games[1].headers.get('Result')).toBe('1-0');
+});
+
 test('tricky tokens', () => {
   const steps = Array.from(parsePgn('O-O-O !! 0-0-0# ??')[0].moves.mainline());
   expect(steps[0].san).toBe('O-O-O');
