@@ -157,6 +157,18 @@ test('parse pgn', () => {
   expect(callback).toHaveBeenCalledTimes(1);
 });
 
+test('pgn parser with crlf split across chunks', () => {
+  const pgn = '1. e4 { foo\r\nbar } e5 *\r\n\r\n1. d4 *\r\n';
+  for (let i = 0; i <= pgn.length; i++) {
+    const games: Game<PgnNodeData>[] = [];
+    const parser = new PgnParser(game => games.push(game), emptyHeaders);
+    parser.parse(pgn.slice(0, i), { stream: true });
+    parser.parse(pgn.slice(i));
+    expect(games).toHaveLength(2);
+    expect(games[0].moves.children[0].data.comments).toEqual(['foo\nbar']);
+  }
+});
+
 test('transform pgn', () => {
   interface TransformResult extends PgnNodeData {
     fen: string;
