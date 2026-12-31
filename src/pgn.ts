@@ -444,9 +444,8 @@ export class PgnParser {
         if (nlIdx === -1) {
           break;
         }
-        const crIdx = nlIdx > idx && data[nlIdx - 1] === '\r' ? nlIdx - 1 : nlIdx;
         this.consumeBudget(nlIdx - idx);
-        this.lineBuf.push(data.slice(idx, crIdx));
+        this.lineBuf.push(data.slice(idx, nlIdx));
         idx = nlIdx + 1;
         this.handleLine();
       }
@@ -465,6 +464,7 @@ export class PgnParser {
   private handleLine() {
     let freshLine = true;
     let line = this.lineBuf.join('');
+    if (line.endsWith('\r')) line = line.slice(0, -1);
     this.lineBuf = [];
 
     if (this.state === ParserState.Moves && line.startsWith('[')) this.emit(undefined);
