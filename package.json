@@ -40,11 +40,11 @@
   },
   "devDependencies": {
     "@types/node": "^26",
-    "oxfmt": "^0.80",
+    "oxfmt": "^0.85",
     "oxlint": "^1",
     "oxlint-tsgolint": "^7",
     "typedoc": "^0.28",
-    "typescript": "^6",
+    "typescript": "^7",
     "vitest": "^5"
   }
 }
